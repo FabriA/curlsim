@@ -1,8 +1,8 @@
 # Segnalazioni sul realismo
 
-Aggiornato il 2026-12-01 15:54 UTC · motore 0.4.0 · messaggi elaborati: 31 · tiri valutati: 83
+Aggiornato il 2026-12-01 15:55 UTC · motore 0.4.0 · messaggi elaborati: 32 · tiri valutati: 84
 
-Tiri per impostazione (urti e forma della curva): normali, curva molto netta 5 · normali, curva netta 31 · normali 25 · smorzati, curva dai giri 16 · vivaci 6. Le statistiche sono separate per impostazione.
+Tiri per impostazione (urti e forma della curva): normali, curva molto netta 5 · normali, curva netta 31 · normali 25 · smorzati, curva dai giri 17 · vivaci 6. Le statistiche sono separate per impostazione.
 
 ## Indicazioni
 
@@ -14,7 +14,7 @@ Tiri per impostazione (urti e forma della curva): normali, curva molto netta 5 �
 
 | Esito della riesecuzione | Tiri |
 | --- | --- |
-| Identico all'hash registrato | 78 |
+| Identico all'hash registrato | 79 |
 | Diverso dall'hash registrato | 2 |
 | Registrato con un altro motore | 0 |
 | Senza replay | 3 |
@@ -32,7 +32,7 @@ Un replay diverso con lo stesso motore indica un problema di determinismo: va co
 | normali, curva netta | mezza pietra | 3 | 2,32 | 0 | 3 | 0 | 0 |
 | normali, curva netta | sottile | 3 | 2,04 | 0 | 3 | 0 | 0 |
 | smorzati, curva dai giri | pieno | 1 | 0,34 | 0 | 1 | 0 | 0 |
-| smorzati, curva dai giri | mezza pietra | 1 | 1,29 | 0 | 0 | 1 | 0 |
+| smorzati, curva dai giri | mezza pietra | 2 | 1,56 | 0 | 1 | 1 | 0 |
 | smorzati, curva dai giri | sottile | 2 | 1,54 | 0 | 2 | 0 | 0 |
 | vivaci | pieno | 2 | 0,09 | 0 | 0 | 2 | 0 |
 
@@ -77,10 +77,10 @@ Un replay diverso con lo stesso motore indica un problema di determinismo: va co
 | La curva di questo colpo è… | vivaci | 5 | Giusto 5 | — |
 | Dopo l'urto, la direzione della pietra tirata è… | vivaci | 5 | Credibile 5 | — |
 | Dopo l'urto, la distanza percorsa dalla pietra tirata è… | vivaci | 5 | Troppo lungo 4 · Giusto 1 | Troppo lungo (80%) |
+| La curva di questo colpo è… | smorzati, curva dai giri | 5 | Giusto 5 | — |
+| Dopo l'urto, la direzione della pietra tirata è… | smorzati, curva dai giri | 5 | Credibile 5 | — |
+| Dopo l'urto, la distanza percorsa dalla pietra tirata (la tua, non quella colpita) è… | smorzati, curva dai giri | 5 | Giusto 4 · Troppo lungo 1 | — |
 | La curva di questo colpo è… | normali | 4 | Giusto 4 | — |
-| La curva di questo colpo è… | smorzati, curva dai giri | 4 | Giusto 4 | — |
-| Dopo l'urto, la direzione della pietra tirata è… | smorzati, curva dai giri | 4 | Credibile 4 | — |
-| Dopo l'urto, la distanza percorsa dalla pietra tirata (la tua, non quella colpita) è… | smorzati, curva dai giri | 4 | Giusto 3 · Troppo lungo 1 | — |
 | Dopo l'urto, la direzione della pietra tirata è… | normali | 3 | Credibile 3 | — |
 | Dopo l'urto, la distanza percorsa dalla pietra tirata è… | normali | 3 | Giusto 2 · Non so 1 | — |
 | La riduzione della curva dovuta alla spazzata è… | smorzati, curva dai giri | 3 | Giusto 3 | — |
@@ -114,6 +114,7 @@ Un replay diverso con lo stesso motore indica un problema di determinismo: va co
 
 ## Messaggi
 
+- [2026-12-01 · web-f85a4413a0a9](messages/2026-12-01-web-f85a4413a0a9.md) · 1 tiri · versione 0.3.1
 - [2026-12-01 · web-5db1aef962cb](messages/2026-12-01-web-5db1aef962cb.md) · 1 tiri · versione 0.3.1
 - [2026-11-16 · web-60e93d47f5dd](messages/2026-11-16-web-60e93d47f5dd.md) · 5 tiri · versione 0.3.1
 - [2026-11-12 · web-192605184c67](messages/2026-11-12-web-192605184c67.md) · 1 tiri · versione 0.3.1
