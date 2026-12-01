@@ -1,8 +1,8 @@
 # Segnalazioni sul realismo
 
-Aggiornato il 2026-11-16 07:08 UTC · motore 0.4.0 · messaggi elaborati: 30 · tiri valutati: 82
+Aggiornato il 2026-12-01 15:54 UTC · motore 0.4.0 · messaggi elaborati: 31 · tiri valutati: 83
 
-Tiri per impostazione (urti e forma della curva): normali, curva molto netta 5 · normali, curva netta 31 · normali 25 · smorzati, curva dai giri 15 · vivaci 6. Le statistiche sono separate per impostazione.
+Tiri per impostazione (urti e forma della curva): normali, curva molto netta 5 · normali, curva netta 31 · normali 25 · smorzati, curva dai giri 16 · vivaci 6. Le statistiche sono separate per impostazione.
 
 ## Indicazioni
 
@@ -14,7 +14,7 @@ Tiri per impostazione (urti e forma della curva): normali, curva molto netta 5 �
 
 | Esito della riesecuzione | Tiri |
 | --- | --- |
-| Identico all'hash registrato | 77 |
+| Identico all'hash registrato | 78 |
 | Diverso dall'hash registrato | 2 |
 | Registrato con un altro motore | 0 |
 | Senza replay | 3 |
@@ -47,7 +47,7 @@ Un replay diverso con lo stesso motore indica un problema di determinismo: va co
 | smorzati | sotto 0,5 m/s | 3 | 0,38 | 0 | 3 | 0 | 0 |
 | smorzati | 0,5–0,8 m/s | 2 | 1,17 | 2 | 0 | 0 | 0 |
 | smorzati | 0,8–1,2 m/s | 1 | 2,43 | 1 | 0 | 0 | 0 |
-| smorzati | sopra 1,2 m/s | 2 | 2,32 | 0 | 2 | 0 | 0 |
+| smorzati | sopra 1,2 m/s | 3 | 2,03 | 0 | 3 | 0 | 0 |
 
 ## Risposte per domanda
 
@@ -58,6 +58,8 @@ Un replay diverso con lo stesso motore indica un problema di determinismo: va co
 | La pietra colpita è avanzata… | normali | 12 | Troppo 7 · Giusto 5 | — |
 | Dopo l'urto, la pietra tirata è rimasta… | normali | 12 | Giusto 12 | — |
 | Spazzata per # s: l'allungamento del tiro è… | smorzati, curva dai giri | 9 | Giusto 8 · Troppo poco 1 | — |
+| La pietra colpita è avanzata… | smorzati, curva dai giri | 9 | Giusto 6 · Troppo 3 | — |
+| Dopo l'urto, la pietra tirata è rimasta… | smorzati, curva dai giri | 9 | Giusto 9 | — |
 | Spazzata per # s: l'allungamento del tiro è… | normali | 8 | Giusto 6 · Troppo poco 1 · Non so 1 | — |
 | La riduzione della curva dovuta alla spazzata è… | normali | 8 | Giusto 5 · Troppo poco 2 · Non so 1 | — |
 | La curva di questo colpo è… | normali, curva netta | 8 | Giusto 8 | — |
@@ -67,8 +69,6 @@ Un replay diverso con lo stesso motore indica un problema di determinismo: va co
 | La chiusura finale della curva è… | normali, curva netta | 8 | Giusto 7 · Troppo dolce 1 | — |
 | Spazzata per # s: l'allungamento del tiro è… | normali, curva netta | 8 | Giusto 7 · Non so 1 | — |
 | La riduzione della curva dovuta alla spazzata è… | normali, curva netta | 8 | Giusto 7 · Non so 1 | — |
-| La pietra colpita è avanzata… | smorzati, curva dai giri | 8 | Giusto 5 · Troppo 3 | — |
-| Dopo l'urto, la pietra tirata è rimasta… | smorzati, curva dai giri | 8 | Giusto 8 | — |
 | Il punto in cui la pietra inizia a curvare davvero arriva… | normali | 7 | Troppo presto 4 · Giusto 3 | — |
 | La chiusura finale della curva è… | normali | 7 | Troppo dolce 5 · Giusto 2 | Troppo dolce (71%) |
 | Con un hog-to-hog di # s, per questo peso il tiro è risultato… | normali | 7 | Giusto 7 | — |
@@ -114,6 +114,7 @@ Un replay diverso con lo stesso motore indica un problema di determinismo: va co
 
 ## Messaggi
 
+- [2026-12-01 · web-5db1aef962cb](messages/2026-12-01-web-5db1aef962cb.md) · 1 tiri · versione 0.3.1
 - [2026-11-16 · web-60e93d47f5dd](messages/2026-11-16-web-60e93d47f5dd.md) · 5 tiri · versione 0.3.1
 - [2026-11-12 · web-192605184c67](messages/2026-11-12-web-192605184c67.md) · 1 tiri · versione 0.3.1
 - [2026-11-12 · web-307b5d4ed95c](messages/2026-11-12-web-307b5d4ed95c.md) · 3 tiri · versione 0.3.1
