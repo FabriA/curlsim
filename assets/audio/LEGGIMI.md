@@ -1,10 +1,19 @@
 # Suoni
 
-- `collision-original.wav` — urto tra due pietre, fornito dallo sviluppatore (6 novembre 2026): mono 48 kHz, 0,33 s.
-  Colpo secco, energia soprattutto tra 300 e 1000 Hz (picchi a circa 325, 550 e 716 Hz), un secondo piccolo colpo a 75 ms.
-- `collision.wav` — lo stesso, tagliato 6 ms prima dell'attacco e con una dissolvenza negli ultimi 50 ms; genera `src/lab/sounds/collision.ts`.
-  Nel gioco: volume e brillantezza dalla forza dell'urto (filtro passa-basso da circa 2,5 kHz per gli urti lenti a 11 kHz
-  per quelli violenti), altezza variata di ±4% a ogni urto.
+- `registrazioni/urto-forte.m4a`, `urto-debole.m4a`, `urto-doppio.m4a` — urti tra pietre registrati dallo sviluppatore
+  sul ghiaccio (1 dicembre 2026), con il rumore del palazzetto e voci sullo sfondo.
+- `collision-strong.wav`, `collision-weak.wav`, `collision-medium-1.wav`, `collision-medium-2.wav` — gli urti estratti
+  dalle registrazioni (i due medi sono i due colpi dell'urto doppio, a 133 ms l'uno dall'altro) e ripuliti con
+  `tools/audio/clean_collision.py`: filtro passa-alto a 120 Hz, sottrazione spettrale con il profilo del fondo preso
+  da un tratto senza urti appena prima, inviluppo che segue il decadimento dell'urto (12 ms pieni, poi costante di
+  tempo 35 ms) e chiude la coda dove resta solo il fondo. Il fondo che rimane è da 23 a 30 dB sotto l'attacco
+  (prima della pulizia era da 4 a 10 dB). Mono 48 kHz, da 0,13 a 0,18 s, normalizzati a −1 dBFS; generano
+  `src/lab/sounds/collision.ts` con `node tools/audio/embed.mjs`.
+  Nel gioco: campione dalla forza dell'urto (debole sotto 0,3, uno dei due medi fino a 0,7, forte sopra), poi volume
+  e brillantezza dalla forza (filtro passa-basso da 3,5 kHz per gli urti lenti a 12 kHz per quelli violenti) e
+  altezza variata di ±4% a ogni urto. Due urti ravvicinati (una catena di pietre) suonano come due colpi separati.
+- `collision-original.wav` — il campione usato fino al 1° dicembre 2026, fornito dallo sviluppatore (6 novembre 2026):
+  mono 48 kHz, 0,33 s, energia soprattutto tra 300 e 1000 Hz. Resta come riferimento.
 
 - `slide-loop-2mps-48k.wav` — scivolamento della pietra, loop continuo di 16 s, mono 48 kHz, riferimento 2 m/s.
   Ricostruzione sintetica fornita dallo sviluppatore (6 novembre 2026), in attesa di una registrazione su una pietra reale.

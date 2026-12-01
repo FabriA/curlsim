@@ -16,13 +16,22 @@ function fromBase64(b64: string): ArrayBuffer {
   return bytes.buffer;
 }
 
+/** Campioni d'urto registrati: debole, due medi (i colpi dell'urto doppio), forte. */
+export type CollisionSample = "weak" | "medium1" | "medium2" | "strong";
+
 /**
- * Riproduzione del campione d'urto in funzione della forza (0–1): urti violenti forti e chiari,
- * urti lenti più deboli e scuri; ogni urto varia l'altezza di ±4% per non suonare identico.
+ * Riproduzione dell'urto in funzione della forza (0–1): il campione registrato più vicino
+ * (debole sotto 0,3, medio fino a 0,7, forte sopra; i due medi si alternano a caso), poi volume e
+ * brillantezza dalla forza; ogni urto varia l'altezza di ±4% per non suonare identico.
  */
-export function collisionPlayback(strength: number, rand: () => number = Math.random): { gain: number; cutoff: number; rate: number } {
+export function collisionPlayback(
+  strength: number,
+  rand: () => number = Math.random,
+): { gain: number; cutoff: number; rate: number; sample: CollisionSample } {
   const s = Math.min(1, Math.max(0, strength));
-  return { gain: 0.7 * (0.12 + 0.88 * Math.pow(s, 0.8)), cutoff: 2500 + 8500 * s, rate: 0.96 + 0.08 * rand() };
+  const rate = 0.96 + 0.08 * rand();
+  const sample: CollisionSample = s < 0.3 ? "weak" : s < 0.7 ? (rand() < 0.5 ? "medium1" : "medium2") : "strong";
+  return { gain: 0.7 * (0.12 + 0.88 * Math.pow(s, 0.8)), cutoff: 3500 + 8500 * s, rate, sample };
 }
 
 /** Volume complessivo degli urti. */
@@ -109,7 +118,7 @@ async function decode(ctx: Ctx, data: ArrayBuffer): Promise<AudioBuffer> {
 export class Sound {
   private ctx: Ctx | null = null;
   private slideBuffer: AudioBuffer | null = null;
-  private collisionBuffer: AudioBuffer | null = null;
+  private collisionBuffers: Record<CollisionSample, AudioBuffer> | null = null;
   private slideBus: GainNode | null = null;
   private voices = new Map<number, Voice>();
   private sweepGain: GainNode | null = null;
@@ -202,10 +211,13 @@ export class Sound {
       this.slideBuffer = null; // senza il loop la pietra scivola in silenzio
     }
     try {
-      const { COLLISION_WAV_BASE64 } = await import("./sounds/collision");
-      this.collisionBuffer = await decode(ctx, fromBase64(COLLISION_WAV_BASE64));
+      const c = await import("./sounds/collision");
+      const [weak, medium1, medium2, strong] = await Promise.all(
+        [c.COLLISION_WEAK, c.COLLISION_MEDIUM_1, c.COLLISION_MEDIUM_2, c.COLLISION_STRONG].map((b) => decode(ctx, fromBase64(b))),
+      );
+      this.collisionBuffers = { weak, medium1, medium2, strong };
     } catch {
-      this.collisionBuffer = null; // senza il campione resta il modello sintetico
+      this.collisionBuffers = null; // senza i campioni resta il modello sintetico
     }
   }
 
@@ -302,13 +314,13 @@ export class Sound {
     osc.stop(now + 0.07);
   }
 
-  /** Urto con il campione registrato: volume e brillantezza dalla forza, altezza un poco variata. */
+  /** Urto con i campioni registrati: campione, volume e brillantezza dalla forza, altezza un poco variata. */
   private playCollision(strength: number): void {
     const ctx = this.ctx!;
     const now = ctx.currentTime;
     const p = collisionPlayback(strength, Math.random);
     const src = ctx.createBufferSource();
-    src.buffer = this.collisionBuffer;
+    src.buffer = this.collisionBuffers![p.sample];
     src.playbackRate.value = p.rate;
     const lp = ctx.createBiquadFilter();
     lp.type = "lowpass";
@@ -322,7 +334,7 @@ export class Sound {
 
   /** Urto tra due pietre: modi del granito più lo scatto del contatto (vedi impactModel). */
   private clack(strength: number): void {
-    if (this.collisionBuffer) {
+    if (this.collisionBuffers) {
       this.playCollision(strength);
       return;
     }

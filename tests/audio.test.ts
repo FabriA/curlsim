@@ -43,12 +43,15 @@ describe("suono degli urti", () => {
 });
 
 describe("campione d'urto", () => {
-  it("è un WAV mono a 48 kHz di circa 0,3 s", async () => {
-    const { COLLISION_WAV_BASE64 } = await import("../src/lab/sounds/collision");
-    const b = Buffer.from(COLLISION_WAV_BASE64, "base64");
-    expect(b.toString("ascii", 0, 4)).toBe("RIFF");
-    expect(b.readUInt16LE(22)).toBe(1);
-    expect(b.readUInt32LE(24)).toBe(48000);
+  it("quattro urti registrati: WAV mono a 48 kHz, ognuno sotto 0,2 s", async () => {
+    const c = await import("../src/lab/sounds/collision");
+    for (const s of [c.COLLISION_WEAK, c.COLLISION_MEDIUM_1, c.COLLISION_MEDIUM_2, c.COLLISION_STRONG]) {
+      const b = Buffer.from(s, "base64");
+      expect(b.toString("ascii", 0, 4)).toBe("RIFF");
+      expect(b.readUInt16LE(22)).toBe(1);
+      expect(b.readUInt32LE(24)).toBe(48000);
+      expect((b.length - 44) / 2 / 48000).toBeLessThan(0.2);
+    }
   });
   it("urti forti più forti e più chiari; altezza variata di poco", () => {
     const weak = collisionPlayback(0.1, () => 0);
@@ -57,5 +60,9 @@ describe("campione d'urto", () => {
     expect(strong.cutoff).toBeGreaterThan(weak.cutoff);
     expect(weak.rate).toBeCloseTo(0.96, 9);
     expect(strong.rate).toBeCloseTo(1.04, 9);
+    expect(weak.sample).toBe("weak");
+    expect(strong.sample).toBe("strong");
+    expect(collisionPlayback(0.5, () => 0.2).sample).toBe("medium1");
+    expect(collisionPlayback(0.5, () => 0.8).sample).toBe("medium2");
   });
 });
