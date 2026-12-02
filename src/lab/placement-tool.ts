@@ -6,7 +6,7 @@
  *  - tocca un punto libero per aggiungerne una della squadra scelta, e trascinala;
  *  - portala oltre la back line o sulla linea laterale, oppure toccala due volte, per toglierla.
  */
-import { checkPlacement, hitTest, nextId, removeStone, type PlacementCheck } from "../core/placement";
+import { checkPlacement, hitTest, inRemoveZone, nextId, removeStone, type PlacementCheck } from "../core/placement";
 import type { Team } from "../core/physics";
 import type { StonePlacement } from "../core/sim";
 import type { Renderer } from "./render";
@@ -29,6 +29,8 @@ interface Drag {
   x: number;
   y: number;
   check: PlacementCheck;
+  /** Pietra esistente portata nella zona in cui, rilasciandola, viene tolta. */
+  remove: boolean;
   pointerId: number;
 }
 
@@ -52,12 +54,16 @@ export class PlacementTool {
   }
 
   /** Pietre da disegnare, con quella trascinata nella posizione corrente. */
-  preview(): { stones: StonePlacement[]; highlight: { id: number; ok: boolean } | null } {
+  preview(): { stones: StonePlacement[]; highlight: { id: number; ok: boolean; remove: boolean } | null; dragging: boolean } {
     const base = this.host.stones();
     const d = this.drag;
-    if (!d) return { stones: base, highlight: null };
+    if (!d) return { stones: base, highlight: null, dragging: false };
     const others = base.filter((s) => s.id !== d.id);
-    return { stones: [...others, { id: d.id, team: d.team, x: d.x, y: d.y }], highlight: { id: d.id, ok: d.check === "ok" } };
+    return {
+      stones: [...others, { id: d.id, team: d.team, x: d.x, y: d.y }],
+      highlight: { id: d.id, ok: d.check === "ok", remove: d.remove },
+      dragging: !d.isNew,
+    };
   }
 
   private down(e: PointerEvent): void {
@@ -76,7 +82,7 @@ export class PlacementTool {
         return;
       }
       this.lastTap = { id: hit.id, time: now };
-      this.drag = { id: hit.id, team: hit.team, isNew: false, origin: { x: hit.x, y: hit.y }, x: hit.x, y: hit.y, check: "ok", pointerId: e.pointerId };
+      this.drag = { id: hit.id, team: hit.team, isNew: false, origin: { x: hit.x, y: hit.y }, x: hit.x, y: hit.y, check: "ok", remove: false, pointerId: e.pointerId };
     } else {
       const team = this.host.team();
       const check = checkPlacement(stones, p.x, p.y, null, team);
@@ -84,7 +90,7 @@ export class PlacementTool {
         this.host.message("teamFull");
         return;
       }
-      this.drag = { id: nextId(stones), team, isNew: true, origin: null, x: p.x, y: p.y, check, pointerId: e.pointerId };
+      this.drag = { id: nextId(stones), team, isNew: true, origin: null, x: p.x, y: p.y, check, remove: false, pointerId: e.pointerId };
     }
     try {
       this.view.canvas.setPointerCapture(e.pointerId);
@@ -101,6 +107,7 @@ export class PlacementTool {
     d.x = p.x;
     d.y = p.y;
     d.check = checkPlacement(this.host.stones(), p.x, p.y, d.isNew ? null : d.id, d.team);
+    d.remove = !d.isNew && inRemoveZone(p.x, p.y);
     this.host.redraw();
   }
 
@@ -112,13 +119,13 @@ export class PlacementTool {
     const unmoved = !d.isNew && d.origin && Math.hypot(d.x - d.origin.x, d.y - d.origin.y) < 0.002;
     if (unmoved) {
       // Semplice tocco su una pietra: nessuna modifica (un secondo tocco rapido la toglie).
+    } else if (d.remove) {
+      this.host.setStones(removeStone(stones, d.id));
+      this.host.message("removed");
     } else if (d.check === "ok") {
       const others = stones.filter((s) => s.id !== d.id);
       this.host.setStones([...others, { id: d.id, team: d.team, x: d.x, y: d.y }].sort((a, b) => a.id - b.id));
       this.host.message(d.isNew ? "added" : "moved");
-    } else if (d.check === "outside" && !d.isNew) {
-      this.host.setStones(removeStone(stones, d.id));
-      this.host.message("removed");
     } else {
       this.host.message(d.check);
     }

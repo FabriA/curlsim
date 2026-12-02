@@ -611,6 +611,12 @@ function resetTo(stones: StonePlacement[]): void {
   state.lastTraces = [];
 }
 
+/** Con la pista piena (laboratorio) «Svuota la pista» compare anche sotto la casa, accanto a «Tira». */
+function updateFullSheet(): void {
+  const full = !endMode?.active && !state.sim && state.stones.length >= MAX_STONES;
+  $("fab-clear").hidden = !full;
+}
+
 function clearSheet(): void {
   if (state.sim) return;
   state.stones = [];
@@ -667,6 +673,7 @@ function copyScenario(): void {
 
 function scene(): Scene {
   let highlight: Scene["highlight"] = null;
+  let removeZone: string | null = null;
   const stones: DrawStone[] = [];
   const traces: Scene["traces"] = [];
   const sim = state.sim;
@@ -680,8 +687,9 @@ function scene(): Scene {
     traces.push(...collectTraces(sim));
   } else {
     traces.push(...state.lastTraces);
-    const pv = placement ? placement.preview() : { stones: state.stones, highlight: null };
+    const pv = placement ? placement.preview() : { stones: state.stones, highlight: null, dragging: false };
     highlight = pv.highlight;
+    if (pv.dragging) removeZone = t("place.dropRemove");
     for (const s of pv.stones) stones.push({ id: s.id, team: s.team, x: s.x, y: s.y, angle: state.angles.get(s.id) ?? 0 });
   }
   return {
@@ -691,6 +699,7 @@ function scene(): Scene {
     aimActual: state.execErr && !state.delivery ? { x: state.execErr.aimX, y: state.execErr.aimY } : null,
     predictedStopY: state.params && !sim ? stopForSpeed(state.params, currentSpeed()) : null,
     highlight,
+    removeZone,
     ...(endMode?.active && !sim ? endMode.sceneExtras() : endMode?.active ? { fgz: endMode.sceneExtras().fgz } : {}),
     sweeping: sim && !sim.done && sim.canSweep() ? currentSweep(sim) : null,
   };
@@ -730,6 +739,7 @@ function collectTraces(sim: Sim): Scene["traces"] {
 }
 
 function draw(): void {
+  updateFullSheet();
   if (!houseR) return;
   houseR.resize();
   sheetR.resize();
@@ -877,7 +887,7 @@ function setStatus(s: Text): void {
   bindText($("status"), s);
 }
 function setBusy(b: boolean): void {
-  for (const id of ["throw", "repeat", "retry", "clear", "load-file", "copy-scenario"]) $<HTMLButtonElement>(id).disabled = b;
+  for (const id of ["throw", "repeat", "retry", "clear", "place-clear", "load-file", "copy-scenario"]) $<HTMLButtonElement>(id).disabled = b;
   // Barra flottante: «Tira» sparisce durante la corsa, «Spazza» compare solo per i tiri dal vivo.
   $("fab-throw").hidden = b;
   $("fab-spin").hidden = b;
@@ -886,6 +896,7 @@ function setBusy(b: boolean): void {
   $("sweep-pad").hidden = !b || !!state.playback;
   $("fab-stop").hidden = !b;
   $("stop").hidden = !b;
+  updateFullSheet();
   if (!b) {
     releaseSweep();
     $("sweep-btn").classList.remove("active");
@@ -1179,6 +1190,8 @@ function init(): void {
   $("repeat").addEventListener("click", repeatLast);
   $("retry").addEventListener("click", retryFromSame);
   $("clear").addEventListener("click", clearSheet);
+  $("place-clear").addEventListener("click", clearSheet);
+  $("fab-clear").addEventListener("click", clearSheet);
   $<HTMLSelectElement>("shot-level").addEventListener("change", (e) => applyShotLevel((e.target as HTMLSelectElement).value as ShotLevel | "custom"));
   for (const id of ["sk-line", "sk-line-to", "sk-stop"]) $(id).addEventListener("input", syncShotLevel);
   updateMixReadout();

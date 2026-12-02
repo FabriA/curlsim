@@ -92,7 +92,7 @@ export const fr: Record<Key, string> = {
   "place.toolBroom": "Déplacer le balai",
   "place.toolPlace": "Placer des pierres",
   "place.team": "Équipe des nouvelles pierres",
-  "place.hint": "Touche un endroit libre pour ajouter une pierre et fais-la glisser. Fais glisser une pierre pour la déplacer ; pour la retirer, amène-la au-delà de la ligne arrière ou sur la ligne de côté, ou touche-la deux fois.",
+  "place.hint": "Touche un point libre pour ajouter une pierre. Fais glisser une pierre pour la déplacer ; pour la retirer, amène-la au fond (au-delà de la back line, dans la bande rouge qui apparaît), hors des côtés ou avant la hog line, ou touche-la deux fois.",
   "place.added": "Pierre ajoutée. Pierres en jeu : {n}.",
   "place.moved": "Pierre déplacée. Pierres en jeu : {n}.",
   "place.removed": "Pierre retirée. Pierres en jeu : {n}.",
@@ -254,7 +254,7 @@ export const fr: Record<Key, string> = {
   "status.moving": "Pierre en mouvement…",
   "status.stopped": "Lancer arrêté : pierres remises en position de départ. Pierres en jeu : {n}.",
   "status.done": "Lancer {n} terminé.",
-  "status.full": "Piste pleine : vide-la pour continuer.",
+  "status.full": "Piste pleine : appuie sur « Vider la piste » (sous la maison ou dans le panneau Pierres en jeu) pour continuer.",
   "status.replaying": "Relecture du lancer {n} avec les mêmes données…",
   "status.same": "Même état final : hash {hash}.",
   "status.different": "État final différent : hash {a} au lieu de {b}.",
@@ -350,4 +350,5 @@ export const fr: Record<Key, string> = {
   "err.slow": "{s} s plus lent ({kind})",
   "err.fast": "{s} s plus rapide ({kind})",
   "log.err": "Erreur",
+  "place.dropRemove": "Lâche ici pour retirer",
 };

@@ -47,7 +47,9 @@ export interface Scene {
   /** Spazzata della pietra tirata in questo istante (modo e intensità), o null. */
   sweeping: SweepCmd | null;
   /** Pietra trascinata: anello verde se la posizione è valida, rosso se no. */
-  highlight?: { id: number; ok: boolean } | null;
+  highlight?: { id: number; ok: boolean; remove?: boolean } | null;
+  /** Mentre si trascina una pietra già in gioco: scritta della zona in cui rilasciarla per toglierla. */
+  removeZone?: string | null;
   /** Free guard zone in vigore: si evidenzia l'area tra hog line e tee line, casa esclusa. */
   fgz?: boolean;
   /** Pietre che contano a fine end. */
@@ -215,8 +217,12 @@ export class Renderer {
       ctx.stroke();
       ctx.restore();
     }
+    if (scene.removeZone) this.drawRemoveZone(pal, scene.removeZone);
     const hl = scene.highlight;
-    if (hl) {
+    if (hl?.remove) {
+      const s = scene.stones.find((x) => x.id === hl.id);
+      if (s) this.drawRemoveMark(pal, s.x, s.y);
+    } else if (hl) {
       const s = scene.stones.find((x) => x.id === hl.id);
       if (s) {
         ctx.save();
@@ -228,6 +234,51 @@ export class Renderer {
         ctx.restore();
       }
     }
+  }
+
+  /** Fascia oltre la back line in cui rilasciare una pietra per toglierla, con la sua scritta. */
+  private drawRemoveZone(pal: Palette, label: string): void {
+    const ctx = this.ctx;
+    const yTop = this.Y(this.view.y1);
+    const yBack = this.Y(BACK_LINE_OUTSIDE);
+    const x0 = this.X(-HALF_WIDTH);
+    const x1 = this.X(HALF_WIDTH);
+    ctx.save();
+    ctx.fillStyle = pal.bad;
+    ctx.globalAlpha = 0.14;
+    ctx.fillRect(Math.min(x0, x1), Math.min(yTop, yBack), Math.abs(x1 - x0), Math.abs(yBack - yTop));
+    ctx.globalAlpha = 0.9;
+    ctx.fillStyle = pal.bad;
+    ctx.font = `600 ${Math.max(11, Math.round(this.scale * 0.2))}px system-ui, sans-serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(label, (x0 + x1) / 2, (yTop + yBack) / 2);
+    ctx.restore();
+  }
+
+  /** Pietra che verrà tolta al rilascio: velata e barrata. */
+  private drawRemoveMark(pal: Palette, x: number, y: number): void {
+    const ctx = this.ctx;
+    const cx = this.X(x);
+    const cy = this.Y(y);
+    const r = STONE_RADIUS * this.scale * 1.25;
+    ctx.save();
+    ctx.fillStyle = pal.ice;
+    ctx.globalAlpha = 0.55;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = pal.bad;
+    ctx.lineWidth = Math.max(2, this.scale * 0.035);
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.moveTo(cx - r * 0.6, cy - r * 0.6);
+    ctx.lineTo(cx + r * 0.6, cy + r * 0.6);
+    ctx.moveTo(cx + r * 0.6, cy - r * 0.6);
+    ctx.lineTo(cx - r * 0.6, cy + r * 0.6);
+    ctx.stroke();
+    ctx.restore();
   }
 
   private drawIce(pal: Palette, W: number, H: number): void {

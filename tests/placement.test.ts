@@ -7,6 +7,7 @@ import {
   checkPlacement,
   hitTest,
   inPlayArea,
+  inRemoveZone,
   makeScenario,
   moveStone,
   removeStone,
@@ -69,5 +70,18 @@ describe("posizionamento manuale delle pietre", () => {
     const sim = new Sim(params, stones, 0, { x: 0, y: RELEASE_Y, vx: 0, vy: 2.6, w: 0 });
     sim.runToEnd();
     expect(sim.world.stones.find((s) => s.id === 0)!.hitStone).toBe(true);
+  });
+});
+
+describe("zona di rimozione (trascinamento in «Posiziona le pietre»)", () => {
+  it("toglie la pietra quando il centro passa la back line, anche se il bordo la tocca ancora", () => {
+    expect(inRemoveZone(0, BACK_LINE_OUTSIDE + 0.01)).toBe(true);
+    expect(inPlayArea(0, BACK_LINE_OUTSIDE + 0.01)).toBe(true);
+    expect(inRemoveZone(0, BACK_LINE_OUTSIDE - 0.01)).toBe(false);
+  });
+  it("toglie fuori dai lati e prima della hog line, non al tee", () => {
+    expect(inRemoveZone(HALF_WIDTH, TEE_Y)).toBe(true);
+    expect(inRemoveZone(0, FAR_HOG_INSIDE)).toBe(true);
+    expect(inRemoveZone(0, TEE_Y)).toBe(false);
   });
 });

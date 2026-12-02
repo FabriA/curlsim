@@ -92,7 +92,7 @@ export const de: Record<Key, string> = {
   "place.toolBroom": "Besen verschieben",
   "place.toolPlace": "Steine setzen",
   "place.team": "Team der neuen Steine",
-  "place.hint": "Tippe auf eine freie Stelle, um einen Stein hinzuzufügen, und ziehe ihn. Ziehe einen Stein, um ihn zu verschieben; zum Entfernen über die Backline oder auf die Seitenlinie ziehen oder zweimal antippen.",
+  "place.hint": "Tippe auf eine freie Stelle, um einen Stein hinzuzufügen. Zieh einen Stein, um ihn zu verschieben; zum Entfernen zieh ihn nach hinten (über die Back Line, in das rote Feld, das erscheint), über die Seiten oder vor die Hog Line, oder tippe zweimal darauf.",
   "place.added": "Stein hinzugefügt. Steine im Spiel: {n}.",
   "place.moved": "Stein verschoben. Steine im Spiel: {n}.",
   "place.removed": "Stein entfernt. Steine im Spiel: {n}.",
@@ -254,7 +254,7 @@ export const de: Record<Key, string> = {
   "status.moving": "Stein unterwegs…",
   "status.stopped": "Stein gestoppt: Steine in die Ausgangslage zurückgesetzt. Steine im Spiel: {n}.",
   "status.done": "Stein {n} beendet.",
-  "status.full": "Rink voll: leere ihn, um weiterzumachen.",
+  "status.full": "Rink voll: drücke «Rink leeren» (unter dem Haus oder im Bereich Steine im Spiel), um weiterzumachen.",
   "status.replaying": "Wiedergabe von Stein {n} mit denselben Eingaben…",
   "status.same": "Gleicher Endzustand: Hash {hash}.",
   "status.different": "Anderer Endzustand: Hash {a} statt {b}.",
@@ -350,4 +350,5 @@ export const de: Record<Key, string> = {
   "err.slow": "{s} s langsamer ({kind})",
   "err.fast": "{s} s schneller ({kind})",
   "log.err": "Fehler",
+  "place.dropRemove": "Hier loslassen zum Entfernen",
 };

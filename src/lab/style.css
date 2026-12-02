@@ -578,3 +578,17 @@ body:not([data-mode="end"]) .end-only { display: none !important; }
 .sweep-pad .zone.active ~ .pad-status { color: var(--fg); }
 
 .splits .split-err { margin: 4px 0 0; max-width: 22ch; font-size: 0.92em; line-height: 1.35; white-space: normal; }
+
+/* Sui telefoni la riga di stato sta sopra la casa: altezza fissa di tre righe, così un messaggio
+   lungo non sposta la casa mentre si posizionano le pietre o si tira. */
+@media (max-width: 720px) {
+  .status {
+    height: 4.2em;
+    min-height: 0;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-height: 1.4;
+  }
+}

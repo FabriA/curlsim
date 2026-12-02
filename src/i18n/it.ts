@@ -90,7 +90,7 @@ export const it = {
   "place.toolBroom": "Sposta la scopa",
   "place.toolPlace": "Posiziona le pietre",
   "place.team": "Squadra delle pietre nuove",
-  "place.hint": "Tocca un punto libero per aggiungere una pietra e trascinala. Trascina una pietra per spostarla; portala oltre la back line o sulla linea laterale, o toccala due volte, per toglierla.",
+  "place.hint": "Tocca un punto libero per aggiungere una pietra. Trascina una pietra per spostarla; per toglierla portala sul fondo (oltre la back line, nella fascia rossa che compare), fuori dai lati o prima della hog line, oppure toccala due volte.",
   "place.added": "Pietra aggiunta. Pietre in gioco: {n}.",
   "place.moved": "Pietra spostata. Pietre in gioco: {n}.",
   "place.removed": "Pietra tolta. Pietre in gioco: {n}.",
@@ -252,7 +252,7 @@ export const it = {
   "status.moving": "Pietra in corsa…",
   "status.stopped": "Tiro fermato: pietre riportate alla posizione di partenza. Pietre in gioco: {n}.",
   "status.done": "Tiro {n} concluso.",
-  "status.full": "Pista piena: svuotala per continuare.",
+  "status.full": "Pista piena: premi «Svuota la pista» (sotto la casa o nel riquadro Pietre in gioco) per continuare.",
   "status.replaying": "Riproduzione del tiro {n} con gli stessi input…",
   "status.same": "Stesso stato finale: hash {hash}.",
   "status.different": "Stato finale diverso: hash {a} invece di {b}.",
@@ -348,6 +348,7 @@ export const it = {
   "err.slow": "{s} s più lento ({kind})",
   "err.fast": "{s} s più veloce ({kind})",
   "log.err": "Errore",
+  "place.dropRemove": "Rilascia qui per togliere",
 } as const;
 
 export type Key = keyof typeof it;

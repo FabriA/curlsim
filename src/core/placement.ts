@@ -45,6 +45,15 @@ export function teamCount(stones: StonePlacement[], team: Team): number {
 }
 
 /** Verifica una posizione per una pietra nuova (id null) o già posata. */
+/**
+ * Zona in cui, nello strumento «Posiziona le pietre», una pietra trascinata viene tolta: fuori gioco
+ * (prima della hog line, a contatto con le linee laterali, interamente oltre la back line) oppure con
+ * il centro già oltre la back line, così basta portarla «sul fondo».
+ */
+export function inRemoveZone(x: number, y: number): boolean {
+  return !inPlayArea(x, y) || y > BACK_LINE_OUTSIDE;
+}
+
 export function checkPlacement(stones: StonePlacement[], x: number, y: number, id: number | null, team: Team): PlacementCheck {
   if (id === null && teamCount(stones, team) >= STONES_PER_TEAM) return "teamFull";
   if (!inPlayArea(x, y)) return "outside";

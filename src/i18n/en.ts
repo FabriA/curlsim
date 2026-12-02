@@ -92,7 +92,7 @@ export const en: Record<Key, string> = {
   "place.toolBroom": "Move the broom",
   "place.toolPlace": "Place stones",
   "place.team": "Team of new stones",
-  "place.hint": "Tap an empty spot to add a stone and drag it. Drag a stone to move it; take it past the back line or onto the side line, or tap it twice, to remove it.",
+  "place.hint": "Tap a free spot to add a stone. Drag a stone to move it; to remove it, drag it to the back (past the back line, into the red band that appears), off the sides or short of the hog line, or tap it twice.",
   "place.added": "Stone added. Stones in play: {n}.",
   "place.moved": "Stone moved. Stones in play: {n}.",
   "place.removed": "Stone removed. Stones in play: {n}.",
@@ -254,7 +254,7 @@ export const en: Record<Key, string> = {
   "status.moving": "Stone running…",
   "status.stopped": "Shot stopped: stones put back in their starting positions. Stones in play: {n}.",
   "status.done": "Shot {n} finished.",
-  "status.full": "Sheet full: clear it to continue.",
+  "status.full": "Sheet full: press “Clear the sheet” (below the house or in the Stones in play panel) to continue.",
   "status.replaying": "Replaying shot {n} with the same inputs…",
   "status.same": "Same final state: hash {hash}.",
   "status.different": "Different final state: hash {a} instead of {b}.",
@@ -350,4 +350,5 @@ export const en: Record<Key, string> = {
   "err.slow": "{s} s slower ({kind})",
   "err.fast": "{s} s faster ({kind})",
   "log.err": "Error",
+  "place.dropRemove": "Drop here to remove",
 };
