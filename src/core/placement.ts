@@ -51,7 +51,8 @@ export function teamCount(stones: StonePlacement[], team: Team): number {
  * il centro già oltre la back line, così basta portarla «sul fondo».
  */
 export function inRemoveZone(x: number, y: number): boolean {
-  return !inPlayArea(x, y) || y > BACK_LINE_OUTSIDE;
+  // Stessa regola della partita: una pietra che tocca ancora la back line è in gioco.
+  return !inPlayArea(x, y);
 }
 
 export function checkPlacement(stones: StonePlacement[], x: number, y: number, id: number | null, team: Team): PlacementCheck {

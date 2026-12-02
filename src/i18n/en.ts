@@ -92,7 +92,7 @@ export const en: Record<Key, string> = {
   "place.toolBroom": "Move the broom",
   "place.toolPlace": "Place stones",
   "place.team": "Team of new stones",
-  "place.hint": "Tap a free spot to add a stone. Drag a stone to move it; to remove it, drag it to the back (past the back line, into the red band that appears), off the sides or short of the hog line, or tap it twice.",
+  "place.hint": "Tap a free spot to add a stone. Drag a stone to move it; to remove it, drag it to the back (completely past the back line, into the red band that appears: if it still touches the line it stays in play), off the sides or short of the hog line, or tap it twice.",
   "place.added": "Stone added. Stones in play: {n}.",
   "place.moved": "Stone moved. Stones in play: {n}.",
   "place.removed": "Stone removed. Stones in play: {n}.",

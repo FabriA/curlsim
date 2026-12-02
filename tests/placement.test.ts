@@ -74,10 +74,10 @@ describe("posizionamento manuale delle pietre", () => {
 });
 
 describe("zona di rimozione (trascinamento in «Posiziona le pietre»)", () => {
-  it("toglie la pietra quando il centro passa la back line, anche se il bordo la tocca ancora", () => {
-    expect(inRemoveZone(0, BACK_LINE_OUTSIDE + 0.01)).toBe(true);
-    expect(inPlayArea(0, BACK_LINE_OUTSIDE + 0.01)).toBe(true);
-    expect(inRemoveZone(0, BACK_LINE_OUTSIDE - 0.01)).toBe(false);
+  it("toglie la pietra solo quando ha superato del tutto la back line", () => {
+    expect(inRemoveZone(0, BACK_LINE_OUTSIDE + 0.01)).toBe(false);
+    expect(inRemoveZone(0, BACK_LINE_OUTSIDE + STONE_RADIUS - 0.001)).toBe(false);
+    expect(inRemoveZone(0, BACK_LINE_OUTSIDE + STONE_RADIUS + 0.001)).toBe(true);
   });
   it("toglie fuori dai lati e prima della hog line, non al tee", () => {
     expect(inRemoveZone(HALF_WIDTH, TEE_Y)).toBe(true);

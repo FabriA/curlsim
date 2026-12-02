@@ -90,7 +90,7 @@ export const it = {
   "place.toolBroom": "Sposta la scopa",
   "place.toolPlace": "Posiziona le pietre",
   "place.team": "Squadra delle pietre nuove",
-  "place.hint": "Tocca un punto libero per aggiungere una pietra. Trascina una pietra per spostarla; per toglierla portala sul fondo (oltre la back line, nella fascia rossa che compare), fuori dai lati o prima della hog line, oppure toccala due volte.",
+  "place.hint": "Tocca un punto libero per aggiungere una pietra. Trascina una pietra per spostarla; per toglierla portala sul fondo (del tutto oltre la back line, nella fascia rossa che compare: se la tocca ancora resta in gioco), fuori dai lati o prima della hog line, oppure toccala due volte.",
   "place.added": "Pietra aggiunta. Pietre in gioco: {n}.",
   "place.moved": "Pietra spostata. Pietre in gioco: {n}.",
   "place.removed": "Pietra tolta. Pietre in gioco: {n}.",

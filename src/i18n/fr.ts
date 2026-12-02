@@ -92,7 +92,7 @@ export const fr: Record<Key, string> = {
   "place.toolBroom": "Déplacer le balai",
   "place.toolPlace": "Placer des pierres",
   "place.team": "Équipe des nouvelles pierres",
-  "place.hint": "Touche un point libre pour ajouter une pierre. Fais glisser une pierre pour la déplacer ; pour la retirer, amène-la au fond (au-delà de la back line, dans la bande rouge qui apparaît), hors des côtés ou avant la hog line, ou touche-la deux fois.",
+  "place.hint": "Touche un point libre pour ajouter une pierre. Fais glisser une pierre pour la déplacer ; pour la retirer, amène-la au fond (entièrement au-delà de la back line, dans la bande rouge qui apparaît : si elle touche encore la ligne, elle reste en jeu), hors des côtés ou avant la hog line, ou touche-la deux fois.",
   "place.added": "Pierre ajoutée. Pierres en jeu : {n}.",
   "place.moved": "Pierre déplacée. Pierres en jeu : {n}.",
   "place.removed": "Pierre retirée. Pierres en jeu : {n}.",

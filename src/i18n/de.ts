@@ -92,7 +92,7 @@ export const de: Record<Key, string> = {
   "place.toolBroom": "Besen verschieben",
   "place.toolPlace": "Steine setzen",
   "place.team": "Team der neuen Steine",
-  "place.hint": "Tippe auf eine freie Stelle, um einen Stein hinzuzufügen. Zieh einen Stein, um ihn zu verschieben; zum Entfernen zieh ihn nach hinten (über die Back Line, in das rote Feld, das erscheint), über die Seiten oder vor die Hog Line, oder tippe zweimal darauf.",
+  "place.hint": "Tippe auf eine freie Stelle, um einen Stein hinzuzufügen. Zieh einen Stein, um ihn zu verschieben; zum Entfernen zieh ihn nach hinten (ganz über die Back Line, in das rote Feld, das erscheint: berührt er die Linie noch, bleibt er im Spiel), über die Seiten oder vor die Hog Line, oder tippe zweimal darauf.",
   "place.added": "Stein hinzugefügt. Steine im Spiel: {n}.",
   "place.moved": "Stein verschoben. Steine im Spiel: {n}.",
   "place.removed": "Stein entfernt. Steine im Spiel: {n}.",
