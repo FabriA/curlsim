@@ -12,7 +12,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { addReport, emptyDataset, type Dataset } from "./evaluate";
-import { configFromEnv, fetchReports, type MailItem } from "./imap";
+import { configFromEnv, describeImapError, fetchReportsWithRetry, isAuthError, type MailItem } from "./imap";
 import { parseReport, REPORT_HEADER } from "./parse";
 import { messageFile, messageMarkdown, summaryMarkdown } from "./report";
 
@@ -77,8 +77,20 @@ async function main(): Promise<void> {
   else {
     items = fromInbox();
     console.log(`Rapporti dal laboratorio: ${items.length}.`);
-    if (process.env.IMAP_HOST) items.push(...(await fetchReports(configFromEnv(process.env, since), (t) => REPORT_HEADER.test(t))));
-    else console.log("Casella di posta non configurata (IMAP_HOST assente): leggo solo i rapporti dal laboratorio.");
+    if (process.env.IMAP_HOST) {
+      const cfg = configFromEnv(process.env, since);
+      try {
+        const mail = await fetchReportsWithRetry(cfg, (t) => REPORT_HEADER.test(t));
+        console.log(`Rapporti dalla casella di posta: ${mail.length}.`);
+        items.push(...mail);
+      } catch (e) {
+        // Credenziali rifiutate: errore vero, va corretto a mano (segreto IMAP_PASSWORD).
+        if (isAuthError(e)) throw new Error(`La casella di posta rifiuta l'accesso: controlla i segreti IMAP_USER e IMAP_PASSWORD. (${describeImapError(e)})`);
+        // Errore temporaneo anche dopo i tentativi: si elaborano i rapporti dal laboratorio e la posta
+        // verrà riletta alla prossima esecuzione (si rileggono sempre gli ultimi giorni).
+        console.log(`::warning title=Casella di posta non raggiungibile::${describeImapError(e)}. Elaboro solo i rapporti dal laboratorio; la posta verrà riletta alla prossima esecuzione.`);
+      }
+    } else console.log("Casella di posta non configurata (IMAP_HOST assente): leggo solo i rapporti dal laboratorio.");
   }
 
   let ds = load();
@@ -100,6 +112,6 @@ async function main(): Promise<void> {
 }
 
 main().catch((e) => {
-  console.error(e instanceof Error ? e.message : e);
+  console.error(describeImapError(e));
   process.exit(1);
 });

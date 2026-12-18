@@ -41,6 +41,45 @@ async function sha(text: string): Promise<string> {
   return createHash("sha256").update(text).digest("hex").slice(0, 12);
 }
 
+/** Descrizione leggibile di un errore IMAP: imapflow spesso lascia vuoto `message` e mette i dettagli altrove. */
+export function describeImapError(e: unknown): string {
+  if (!(e instanceof Error)) return String(e);
+  const x = e as Error & Record<string, unknown>;
+  const parts = [x.message || x.name || "errore senza descrizione"];
+  for (const k of ["code", "responseStatus", "responseText", "serverResponseCode", "executedCommand"]) {
+    if (x[k] !== undefined && x[k] !== "") parts.push(`${k}=${String(x[k]).replace(/\s+/g, " ").slice(0, 200)}`);
+  }
+  if (x.authenticationFailed) parts.push("autenticazione rifiutata");
+  return parts.join(" · ");
+}
+
+/** Vero se l'errore è un rifiuto delle credenziali: in quel caso ripetere non serve. */
+export function isAuthError(e: unknown): boolean {
+  return !!(e && typeof e === "object" && (e as { authenticationFailed?: boolean }).authenticationFailed);
+}
+
+/**
+ * Come fetchReports, ma riprova dopo un errore temporaneo (server occupato, connessione chiusa).
+ * Un rifiuto delle credenziali non viene ripetuto.
+ */
+export async function fetchReportsWithRetry(
+  cfg: ImapConfig,
+  isReport: (text: string) => boolean,
+  attempts = 3,
+  waitMs = 20_000,
+  fetcher = fetchReports,
+): Promise<MailItem[]> {
+  for (let i = 1; ; i++) {
+    try {
+      return await fetcher(cfg, isReport);
+    } catch (e) {
+      if (isAuthError(e) || i >= attempts) throw e;
+      console.log(`Casella di posta non raggiungibile (tentativo ${i} di ${attempts}): ${describeImapError(e)}. Riprovo tra ${waitMs / 1000} s.`);
+      await new Promise((r) => setTimeout(r, waitMs));
+    }
+  }
+}
+
 /** Scarica i messaggi dal giorno `since` e restituisce il testo di quelli che contengono un rapporto. */
 export async function fetchReports(cfg: ImapConfig, isReport: (text: string) => boolean): Promise<MailItem[]> {
   // Import dinamici: le librerie servono solo nell'agente, non nel gioco.
@@ -56,8 +95,17 @@ export async function fetchReports(cfg: ImapConfig, isReport: (text: string) => 
     auth: { user: cfg.user, pass: cfg.password },
     logger: false,
   });
+  // Senza questo gestore una disconnessione del server farebbe cadere il processo senza messaggio.
+  let lastError: unknown = null;
+  client.on("error", (e: unknown) => {
+    lastError = e;
+  });
   const out: MailItem[] = [];
-  await client.connect();
+  try {
+    await client.connect();
+  } catch (e) {
+    throw lastError && !(e instanceof Error && e.message) ? lastError : e;
+  }
   try {
     await client.mailboxOpen(cfg.mailbox, { readOnly: true });
     const uids: number[] = (await client.search({ since: cfg.since }, { uid: true })) || [];
