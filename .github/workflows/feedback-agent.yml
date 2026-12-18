@@ -27,13 +27,13 @@ jobs:
     steps:
       # Sempre l'ultimo main, non il commit dell'evento: un'esecuzione rilanciata o rimasta in coda
       # partirebbe altrimenti da un data.json vecchio e rielaborerebbe messaggi già valutati.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: main
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 24
       - name: Installa le dipendenze
         run: npm install --no-audit --no-fund
       # L'agente è idempotente (salta i messaggi già in data.json): se main è cambiato nel frattempo
